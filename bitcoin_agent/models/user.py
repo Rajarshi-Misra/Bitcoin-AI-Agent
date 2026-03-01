@@ -13,4 +13,9 @@ class User(Base, TimestampMixin):
     hashed_password: Mapped[str] = mapped_column(String(255))
 
     is_active: Mapped[bool] = mapped_column(Boolean, default=True)
-    conversations: Mapped[List["Conversation"]] = relationship("Conversation", back_populates="user", cascade="all, delete-orphan")# type: ignore
+    conversations: Mapped[List["Conversation"]] = relationship("Conversation", back_populates="user", cascade="all, delete-orphan")#type:ignore
+    transactions: Mapped[List["PortfolioTransaction"]] = relationship(#type:ignore
+        "PortfolioTransaction",
+        back_populates="user",
+        cascade="all, delete-orphan",
+    )

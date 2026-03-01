@@ -16,6 +16,10 @@ from bitcoin_agent.services.conversation_service import (
 from bitcoin_agent.services.vector_service import vector_service
 from bitcoin_agent.agent import process_user_input
 from bitcoin_agent.models.user import User
+from bitcoin_agent.graphs.chat_graph import ChatGraph
+from bitcoin_agent.services.llm_service import LLMService
+
+llm_service = LLMService()
 
 app = FastAPI(title="Bitcoin AI Agent API", version="1.0.0")
 
@@ -135,8 +139,14 @@ async def chat(
         conversation_id = request.conversation_id
     
     # Process user input with RAG
-    response = process_user_input(request.message, db, conversation_id)
-    
+    chat_graph = ChatGraph(db, llm_service.get_client())
+    result = chat_graph.invoke({
+        "user_id": current_user.id,
+        "conversation_id": conversation_id,
+        "message": request.message,
+    })
+    print(result)
+    response = result["final"]
     return ChatResponse(response=response, conversation_id=conversation_id)
 
 @app.get("/conversations")

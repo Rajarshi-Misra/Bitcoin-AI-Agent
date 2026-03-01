@@ -7,7 +7,7 @@ from bitcoin_agent.services.conversation_service import add_message
 from bitcoin_agent.models.message import MessageRole
 from sqlalchemy.orm import Session
 
-client = Together(api_key=settings.TOGETHER_API_KEY)
+
 
 crypto_price_tool = [{
     "type": "function",
