@@ -30,7 +30,7 @@ uvicorn bitcoin_agent.api.app:app --reload
 
 ### 2. Register and Login
 ```bash
-# Register a new user
+# Register a new user 
 curl -X POST "http://localhost:8000/register" \
   -H "Content-Type: application/json" \
   -d '{"email": "user@example.com", "name": "John Doe", "password": "password123"}'

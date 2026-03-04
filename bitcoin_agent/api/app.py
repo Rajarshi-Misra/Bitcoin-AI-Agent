@@ -18,21 +18,31 @@ from bitcoin_agent.agent import process_user_input
 from bitcoin_agent.models.user import User
 from bitcoin_agent.graphs.chat_graph import ChatGraph
 from bitcoin_agent.services.llm_service import LLMService
+from contextlib import asynccontextmanager
+from langgraph.checkpoint.postgres import PostgresSaver
+from bitcoin_agent.config import settings
 
 llm_service = LLMService()
 
-app = FastAPI(title="Bitcoin AI Agent API", version="1.0.0")
-
-@app.on_event("startup")
-async def startup_event():
-    """Initialize database on startup"""
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    """Handles application startup and shutdown events"""
+    # --- Startup Logic ---
     try:
         # Enable pgvector extension
         enable_pgvector()
+        PostgresSaver.from_conn_string(settings.DATABASE_URL)
         print("✓ Application startup complete")
     except Exception as e:
         print(f"⚠ Warning: Could not initialize database: {e}")
         print("⚠ The app will continue, but database features may not work")
+    
+    yield
+
+    print("Application shutting down")
+
+app = FastAPI(title="Bitcoin AI Agent API", version="1.0.0", lifespan=lifespan)
+
 
 app.add_middleware(
     CORSMiddleware,
