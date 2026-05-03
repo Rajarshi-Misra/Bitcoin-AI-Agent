@@ -41,7 +41,7 @@ def process_user_input(user_input: str, db: Session, conversation_id: int, use_r
     ]
     
     response = client.chat.completions.create(
-        model="meta-llama/Meta-Llama-3.1-8B-Instruct-Turbo",
+        model="Qwen/Qwen3.5-9B",
         messages=messages,
         max_tokens=150,
         temperature=0.7,
